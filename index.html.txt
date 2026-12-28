@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — ShopVerse</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+  <section class="page-banner">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / My Account</div>
+      <h1>My Account</h1>
+      <p>Manage your profile, addresses and preferences.</p>
+    </div>
+  </section>
+  <div class="container">
+    <div class="account-layout">
+      <aside class="account-nav">
+        <a href="account.html" class="active">👤 Profile</a>
+        <a href="orders.html">📦 Order History</a>
+        <a href="wishlist.html">❤️ Wishlist</a>
+        <button class="nav-link-btn" id="logout-btn">🚪 Logout</button>
+      </aside>
+      <div>
+        <div class="form-card" style="margin-bottom:1.4rem">
+          <div style="display:flex;align-items:center;gap:1.1rem;margin-bottom:1.4rem">
+            <div class="avatar" id="acc-avatar" style="width:64px;height:64px;font-size:1.4rem">?</div>
+            <div>
+              <h2 style="font-size:1.25rem" id="acc-name">—</h2>
+              <p style="color:var(--muted);font-size:.88rem" id="acc-email">—</p>
+            </div>
+          </div>
+          <h3 style="margin-bottom:1rem">Edit Profile</h3>
+          <form id="profile-form" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label for="pf-name">Full Name</label><input id="pf-name" type="text"><span class="error-msg"></span></div>
+              <div class="form-group"><label for="pf-email">Email Address</label><input id="pf-email" type="email"><span class="error-msg"></span></div>
+            </div>
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+          </form>
+        </div>
+        <div class="form-card">
+          <h3 style="margin-bottom:1rem">Saved Delivery Addresses</h3>
+          <div id="address-list" style="margin-bottom:1.4rem"></div>
+          <h3 style="margin-bottom:1rem;font-size:.95rem">Add New Address</h3>
+          <form id="address-form" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label for="ad-label">Label (e.g. Home, Office)</label><input id="ad-label" type="text" placeholder="Home"><span class="error-msg"></span></div>
+              <div class="form-group"><label for="ad-city">City</label><input id="ad-city" type="text" placeholder="Your city"><span class="error-msg"></span></div>
+            </div>
+            <div class="form-group"><label for="ad-line">Street Address</label><input id="ad-line" type="text" placeholder="Street, building, apartment"><span class="error-msg"></span></div>
+            <div class="form-row">
+              <div class="form-group"><label for="ad-zip">Postal Code</label><input id="ad-zip" type="text" placeholder="10100"><span class="error-msg"></span></div>
+            <div class="form-group" style="display:flex;align-items:flex-end"><button class="btn btn-outline btn-block" type="submit">+ Save Address</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initAccountPage);</script>
+</body>
+</html>
